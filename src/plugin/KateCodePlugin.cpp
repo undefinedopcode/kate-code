@@ -29,8 +29,11 @@ KateCodePlugin::~KateCodePlugin()
 void KateCodePlugin::onAboutToQuit()
 {
     qDebug() << "[KateCodePlugin] Application shutting down, preparing views...";
-    for (KateCodeView *view : m_views) {
-        view->prepareForShutdown();
+    const auto views = m_views;
+    for (KateCodeView *view : views) {
+        if (view) {
+            view->prepareForShutdown();
+        }
     }
     qDebug() << "[KateCodePlugin] Shutdown preparation complete";
 }
@@ -39,6 +42,9 @@ QObject *KateCodePlugin::createView(KTextEditor::MainWindow *mainWindow)
 {
     auto *view = new KateCodeView(this, mainWindow);
     m_views.append(view);
+    connect(view, &QObject::destroyed, this, [this, view]() {
+        m_views.removeAll(view);
+    });
     return view;
 }
 

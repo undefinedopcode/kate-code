@@ -155,6 +155,9 @@ ChatWidget::ChatWidget(QWidget *parent)
 
 ChatWidget::~ChatWidget()
 {
+    if (m_session) {
+        disconnect(m_session, nullptr, this, nullptr);
+    }
 }
 
 void ChatWidget::prepareForShutdown()

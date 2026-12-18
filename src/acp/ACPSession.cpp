@@ -94,6 +94,8 @@ ACPSession::ACPSession(QObject *parent)
 
 ACPSession::~ACPSession()
 {
+    blockSignals(true);
+
     // Disconnect from service signals before cleanup to prevent signal emission during destruction
     if (m_service) {
         disconnect(m_service, nullptr, this, nullptr);
